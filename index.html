@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Music Player UI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="player">
+
+  <!-- Play toggle -->
+  <input type="checkbox" id="play-toggle">
+
+  <!-- Album Image -->
+  <div class="album">
+    <img src="ani.jpg" alt="Song">
+  </div>
+
+  <!-- Song Info -->
+<div class="song-info">
+  <div class="song-title">
+    <span>My Favorite Song Name That Scrolls</span>
+  </div>
+  <div class="song-artist">Artist Name</div>
+</div>
+
+  <!-- Waveform -->
+  <div class="waveform">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress">
+    <div class="progress-fill"></div>
+    <div class="progress-dot"></div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <span>⏮</span>
+
+    <label for="play-toggle" class="play-btn">
+      <span class="play">▶</span>
+      <span class="pause">⏸</span>
+    </label>
+
+    <span>⏭</span>
+  </div>
+
+</div>
+
+</body>
+</html>

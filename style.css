@@ -1,0 +1,221 @@
+/* ============ RESET ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+/* ============ BODY ============ */
+body {
+  min-height: 100vh;
+  background: #e5e5e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============ PLAYER ============ */
+.player {
+  width: 360px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* ============ ALBUM ============ */
+.album img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+/* ============ SONG INFO ============ */
+.song-info {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* scrolling song name */
+.song-title {
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.song-title span {
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 600;
+
+  /* pause state (default) */
+  animation: none;
+  transform: translateX(0);
+}
+/* scroll song name ONLY when playing */
+#play-toggle:checked ~ .song-info .song-title span {
+  animation: scrollText 8s linear infinite;
+}
+
+
+/* artist */
+.song-artist {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* text scrolling animation */
+@keyframes scrollText {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+
+/* ============ WAVEFORM ============ */
+.waveform {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px;
+  height: 40px;
+  margin-bottom: 15px;
+}
+
+.waveform span {
+  width: 4px;
+  height: 10px;
+  background: #000;
+  border-radius: 3px;
+  animation: waveIdle 1.5s infinite ease-in-out;
+}
+
+/* random heights */
+.waveform span:nth-child(odd) { height: 18px; }
+.waveform span:nth-child(3n) { height: 30px; }
+.waveform span:nth-child(5n) { height: 24px; }
+
+/* animate ONLY on play */
+#play-toggle:checked ~ .waveform span {
+  animation: waveMove 0.8s infinite ease-in-out;
+}
+
+/* delays */
+.waveform span:nth-child(1) { animation-delay: 0s; }
+.waveform span:nth-child(2) { animation-delay: .1s; }
+.waveform span:nth-child(3) { animation-delay: .2s; }
+.waveform span:nth-child(4) { animation-delay: .3s; }
+.waveform span:nth-child(5) { animation-delay: .4s; }
+
+/* waveform animations */
+@keyframes waveMove {
+  0%,100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1.4); }
+}
+
+@keyframes waveIdle {
+  0%,100% { opacity: .3; }
+}
+
+/* ============ PROGRESS BAR ============ */
+.progress {
+  position: relative;
+  height: 4px;
+  background: #ccc;
+  border-radius: 5px;
+  margin: 15px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #000;
+  border-radius: 5px;
+}
+
+.progress-dot {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 12px;
+  height: 12px;
+  background: #000;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* animate progress on play */
+#play-toggle:checked ~ .progress .progress-fill {
+  animation: progressMove 10s linear infinite;
+}
+
+#play-toggle:checked ~ .progress .progress-dot {
+  animation: dotMove 10s linear infinite;
+}
+
+@keyframes progressMove {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes dotMove {
+  from { left: 0%; }
+  to { left: 100%; }
+}
+
+/* ============ CONTROLS ============ */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin-top: 15px;
+  font-size: 1.4rem;
+}
+
+/* play button */
+.play-btn {
+  width: 52px;
+  height: 52px;
+  background: #000;
+  color: #fff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  position: relative;
+}
+  
+
+
+.play-btn span {
+  position: absolute;
+  transition: opacity .2s ease;
+  font-size: 1.6rem;          /* increase icon size */
+  line-height: 1;
+  pointer-events: none;      /* removes cursor/selection */
+}
+
+
+.play-btn .pause {
+  opacity: 0;
+}
+
+/* toggle icons */
+#play-toggle:checked ~ .controls .play {
+  opacity: 0;
+}
+
+#play-toggle:checked ~ .controls .pause {
+  opacity: 1;
+}
+
+/* hide checkbox */
+#play-toggle {
+  display: none;
+}
